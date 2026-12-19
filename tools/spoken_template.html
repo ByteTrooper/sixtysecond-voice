@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sixtysecond voice: the same posting, spoken in five languages</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff;
+          --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; padding:38px 22px 90px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:34px; line-height:1.14; margin:14px 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:44px 0 12px; }
+  h2 .n { font:600 11px/1 ui-monospace,Menlo,monospace; color:var(--muted); margin-right:9px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:760px; }
+  .mono { font:12px/1.5 ui-monospace,Menlo,monospace; }
+  .muted { color:var(--muted); }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 0; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:7px; padding:7px 10px;
+          font:11px/1.3 ui-monospace,Menlo,monospace; color:#9aa7b6; }
+  .stat b { color:var(--text); font-weight:600; }
+  .panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px; }
+  .job { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px;
+         margin-top:14px; }
+  .job .top { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+  .job .co { font-size:12px; color:var(--violet); font-weight:600; letter-spacing:.04em; }
+  .job .role { font-size:18px; font-weight:600; margin-top:3px; }
+  .job .meta { font:11.5px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; text-align:right; }
+  .langs { display:flex; gap:7px; flex-wrap:wrap; margin:16px 0 0; }
+  .lang { border:1px solid #2b3441; background:#0f141a; color:#9fb0c4; border-radius:7px;
+          padding:7px 11px; font:12.5px/1 ui-sans-serif,sans-serif; cursor:pointer; }
+  .lang[aria-pressed="true"] { border-color:#3d4a5a; background:var(--panel-2); color:var(--text); }
+  .lang .t { display:block; font:10px/1.4 ui-monospace,Menlo,monospace; color:#6f7b8a; margin-top:3px; }
+  .lang[aria-pressed="true"] .t { color:#9aa7b6; }
+  audio { width:100%; margin-top:14px; height:36px; }
+  .said { margin-top:12px; padding:13px 15px; border-left:2px solid #2b3441; background:#0e1217;
+          border-radius:0 8px 8px 0; font-size:14px; line-height:1.75; color:#b9c4d1; }
+  .said .en { display:block; margin-top:9px; font-size:12.5px; color:#6f7b8a; }
+  .check { margin-top:10px; font:11px/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  .check b { color:var(--green); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1b212a; vertical-align:top; }
+  th { font:600 10.5px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+       color:#6f7b8a; }
+  td.mono { font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#9aa7b6; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:12px; }
+  footer { margin-top:52px; border-top:1px solid var(--line); padding-top:16px;
+           font:11.5px/1.8 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  @media (max-width:760px) { h1 { font-size:27px; } .job .top { flex-direction:column; }
+    .job .meta { text-align:left; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">hirist techground &middot; elevenlabs track &middot; 19 dec 2026</div>
+  <h1>The same posting, spoken in five languages.</h1>
+  <p class="sub">Three real hirist postings, each written as a short plain summary from its own fields and
+  its own job-description lines, then spoken in English, Hindi, Tamil, Telugu and Kannada. Most of the
+  board is English-only text, and a candidate who reads Tamil but not English cannot use a posting at all.
+  This is that posting, read out, in the language they think in.</p>
+
+  <div class="stats">
+    <div class="stat"><b>__POSTINGS__</b> real postings</div>
+    <div class="stat"><b>__LANGS__</b> languages</div>
+    <div class="stat"><b>__CLIPS__</b> clips, all committed</div>
+    <div class="stat"><b>__PASSED__</b> of __CLIPS__ verified by transcribing them back</div>
+    <div class="stat"><b>0</b> API calls at page load</div>
+  </div>
+
+  <h2><span class="n">01</span>Pick a posting, pick a language</h2>
+  <div id="jobs"></div>
+
+  <h2><span class="n">02</span>How it is made, and what is not proven</h2>
+  <div class="panel">
+    <p class="note" style="margin-top:0">The summaries are written from each posting's own fields and its
+    own job-description lines, pulled from the hirist MCP on __PULLED__. The translation is machine
+    translation at build time, the voice is ElevenLabs (__VOICE__, __MODEL__), and every clip is then
+    transcribed back with Scribe: if it does not come back as speech in the right language at a plausible
+    speaking rate, it is generated again, and a clip that never passes is left off the page rather than
+    shipped broken. __PASSED__ clips are on the page and every one of them passes.__DROPPED_NOTE__</p>
+    <table>
+      <thead><tr><th>Language</th><th>Clips</th><th>Detected by Scribe as</th><th>Words in the right script</th></tr></thead>
+      <tbody id="verify"></tbody>
+    </table>
+    <p class="note">Two things are deliberately not claimed. The translations are machine-made and a human
+    should read them before this goes near a real candidate; a wrong word in a pay band is worse than no
+    translation. And the Kannada and Telugu text keeps English technical terms, because that is how
+    engineers in Bengaluru actually say them: the point is to make the posting reachable, not to purify
+    the language.</p>
+    <p class="note">Nothing runs when this page loads. The audio is committed next to the page, the JSON is
+    inlined, and it opens with the wifi off. Generated __GENERATED__.</p>
+  </div>
+
+  <footer>
+    <div>sixtysecond voice &middot; <a href="./">the scored voice screen</a> &middot;
+    <a href="https://github.com/ByteTrooper/sixtysecond-voice">github.com/ByteTrooper/sixtysecond-voice</a></div>
+    <div>Postings from hirist via MCP; summaries, translations, audio and the verification are in the repo
+    under <span class="mono">tools/</span>.</div>
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+const jobs = document.getElementById('jobs');
+DATA.postings.forEach((p, pi) => {
+  const lo = p.band_lpa[0], hi = p.band_lpa[1];
+  const el = document.createElement('div');
+  el.className = 'job';
+  el.innerHTML =
+    '<div class="top"><div><div class="co">' + esc(p.company) + '</div>'
+    + '<div class="role">' + esc(p.title) + '</div></div>'
+    + '<div class="meta">pay band ' + lo + ' to ' + hi + ' lakh a year<br>'
+    + p.applied.toLocaleString('en-IN') + ' applied on hirist</div></div>'
+    + '<div class="langs" id="langs-' + pi + '"></div>'
+    + '<audio id="player-' + pi + '" controls preload="none"></audio>'
+    + '<div class="said" id="said-' + pi + '"></div>'
+    + '<div class="check" id="check-' + pi + '"></div>';
+  jobs.appendChild(el);
+
+  const langs = document.getElementById('langs-' + pi);
+  const player = document.getElementById('player-' + pi);
+  p.clips.forEach((c, ci) => {
+    const b = document.createElement('button');
+    b.className = 'lang';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = esc(c.label) + '<span class="t">' + esc(c.name) + ' &middot; ' + c.seconds.toFixed(0) + 's</span>';
+    b.onclick = () => {
+      [...langs.children].forEach((x, xi) => x.setAttribute('aria-pressed', xi === ci ? 'true' : 'false'));
+      player.src = c.audio;
+      player.play().catch(() => {});
+      document.getElementById('said-' + pi).innerHTML =
+        esc(c.text) + (c.lang === 'en' ? '' : '<span class="en">English: ' + esc(p.summary_en) + '</span>');
+      document.getElementById('check-' + pi).innerHTML =
+        'Scribe heard this back as <b>' + esc(c.detected || 'unknown') + '</b>, ' + c.words
+        + ' words in ' + c.seconds.toFixed(1) + ' seconds'
+        + (c.lang === 'en' ? '' : ', ' + Math.round(c.script_share * 100) + ' per cent of them in ' + esc(c.name) + ' script');
+    };
+    langs.appendChild(b);
+  });
+  langs.children[0].click();
+});
+
+const byLang = {};
+DATA.postings.forEach(p => p.clips.forEach(c => {
+  (byLang[c.lang] = byLang[c.lang] || {label: c.label, name: c.name, clips: []}).clips.push(c);
+}));
+document.getElementById('verify').innerHTML = Object.entries(byLang).map(([code, v]) =>
+  '<tr><td>' + esc(v.label) + ' <span class="muted">' + esc(v.name) + '</span></td>'
+  + '<td class="mono">' + v.clips.length + '</td>'
+  + '<td class="mono">' + [...new Set(v.clips.map(c => c.detected))].join(', ') + '</td>'
+  + '<td class="mono">' + v.clips.map(c => Math.round(c.script_share * 100) + '%').join(', ') + '</td></tr>'
+).join('');
+</script>
+</body>
+</html>

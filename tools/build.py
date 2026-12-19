@@ -354,19 +354,37 @@ TEMPLATE = r"""<!doctype html>
     <div class="stat"><b>0</b> API calls at page load</div>
   </div>
 
+  <p class="note" style="margin-top:14px"><a href="spoken.html">The same posting, spoken in Hindi, Tamil,
+  Telugu and Kannada &rarr;</a></p>
+
   __BANNER__
 
   <div class="try"><b>Try this in thirty seconds.</b> Play the rushed take, then the measured one: the same
   __PAIR_WORDS__ words, __DELTA__ points apart, and the only difference is how fast they were said. Then
   press any timestamp chip under the criteria: the audio jumps to the word that caused that score.</div>
 
-  <h2><span class="n">01</span>The question</h2>
+  <h2><span class="n">01</span>Does the score follow the voice?</h2>
+  <div class="panel">
+    <p class="note" style="margin-top:0">The same recording again, passed through ElevenLabs speech to
+    speech into three other voices: an American woman, a British man, an Australian man. Same words,
+    same timing, a different person. The rubric scores all four the same, because it reads the transcript
+    and the pace and never the audio itself. A screen that cannot hear your accent is the point, not a
+    side effect.</p>
+    <table>
+      <thead><tr><th>Voice</th><th>Pace</th><th>Word error against the original</th><th>Score</th>
+      <th>Hear it</th></tr></thead>
+      <tbody id="voice-table"></tbody>
+    </table>
+    <p class="note" id="voice-note"></p>
+  </div>
+
+  <h2><span class="n">02</span>The question</h2>
   <div class="panel qpanel">
     <div class="qtext" id="qtext"></div>
     <div class="qmeta" id="qmeta"></div>
   </div>
 
-  <h2><span class="n">02</span>Three takes, one rubric</h2>
+  <h2><span class="n">03</span>Three takes, one rubric</h2>
   <div class="tabs" id="tabs"></div>
 
   <div class="panel" style="margin-top:12px" id="take">
@@ -385,17 +403,17 @@ TEMPLATE = r"""<!doctype html>
     <div class="crits" id="crits"></div>
   </div>
 
-  <h2><span class="n">03</span>The transcript, timed</h2>
+  <h2><span class="n">04</span>The transcript, timed</h2>
   <div class="panel">
     <div class="transcript" id="transcript"></div>
     <p class="note">Every word carries the start and end Scribe returned. Click a word to hear it; the
     highlight follows the audio.</p>
   </div>
 
-  <h2><span class="n">04</span>What the recording measured</h2>
+  <h2><span class="n">05</span>What the recording measured</h2>
   <div class="grid3" id="delivery"></div>
 
-  <h2><span class="n">05</span>Does it survive a phone in a room?</h2>
+  <h2><span class="n">06</span>Does it survive a phone in a room?</h2>
   <div class="panel">
     <p class="note" style="margin-top:0">The measured take again, with pink noise mixed in at measured
     signal-to-noise ratios, transcribed from scratch and scored word by word against the clean transcript.
@@ -406,21 +424,6 @@ TEMPLATE = r"""<!doctype html>
       <tbody id="noise-table"></tbody>
     </table>
     <p class="note" id="noise-note"></p>
-  </div>
-
-  <h2><span class="n">06</span>Does the score follow the voice?</h2>
-  <div class="panel">
-    <p class="note" style="margin-top:0">The same recording again, passed through ElevenLabs speech to
-    speech into three other voices: an American woman, a British man, an Australian man. Same words,
-    same timing, a different person. The rubric scores all four the same, because it reads the transcript
-    and the pace and never the audio itself. A screen that cannot hear your accent is the point, not a
-    side effect.</p>
-    <table>
-      <thead><tr><th>Voice</th><th>Pace</th><th>Word error against the original</th><th>Score</th>
-      <th>Hear it</th></tr></thead>
-      <tbody id="voice-table"></tbody>
-    </table>
-    <p class="note" id="voice-note"></p>
   </div>
 
   <h2><span class="n">07</span>Same words, __DELTA__ points apart</h2>

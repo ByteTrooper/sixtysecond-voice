@@ -1,0 +1,48 @@
+{
+ "pulled_at": "2026-12-19T09:30:44Z",
+ "source": "hirist MCP (tool: get_job, for the eight postings with the most applicants)",
+ "postings": [
+  {
+   "id": 87170,
+   "company": "Selaverse Data",
+   "title": "SQL/Python (1-16 yrs)",
+   "band_lpa": [
+    8,
+    84
+   ],
+   "applied": 1729,
+   "jd_lines": [
+    "Define KPIs to measure model performance",
+    "Proficiency with Python and SQL"
+   ]
+  },
+  {
+   "id": 123984,
+   "company": "Magnatech Group",
+   "title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "band_lpa": [
+    7,
+    10
+   ],
+   "applied": 1533,
+   "jd_lines": [
+    "Follow software design, development, testing and documentation best practices.",
+    "Modify the software to fix errors, adapt it to new hardware, improve its performance, or upgrade interfaces."
+   ]
+  },
+  {
+   "id": 122577,
+   "company": "Paripath",
+   "title": "Deep Learning (0-4 yrs)",
+   "band_lpa": [
+    13,
+    33
+   ],
+   "applied": 1422,
+   "jd_lines": [
+    "Own systems end-to-end including design, code, training, testing, deployment and iteration",
+    "We are seeking a passionate research engineer to join our AI Research team. The AI Research team develops the cutting edge deep learning, NLP, search, and generative AI algorithms that power Company's Search and AI products. You'll work closely with a team of talented researchers and engineers to deliver scalable solutions for our world class AI powered search platform."
+   ]
+  }
+ ]
+}
