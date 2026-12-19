@@ -1,0 +1,33 @@
+{
+ "result": {
+  "source": "rushed",
+  "audio": "audio/coached.mp3",
+  "voice": "Eric",
+  "seconds": 59.3,
+  "wpm": 148.8,
+  "criteria": {
+   "coverage": 5.0,
+   "specificity": 5.0,
+   "structure": 5.0,
+   "length": 3.0,
+   "pace": 5.0
+  },
+  "score": 96.0,
+  "verdict": "advance",
+  "text": "Last year, I shipped a voice agent that answered customer calls in three languages. End-to-end latency on English was 2.1 seconds, and the client was two weeks from walking. I profiled the turn and found the knowledge base lookup was blocking the first token, so I moved retrieval off the critical path and cached the top intents. That took time to first token from 2.13 seconds to 0.87, and end-to-end on live calls dropped to about 1.1 seconds. Then I built a 212-turn evaluation set from 75 real call logs, so regression showed up before the client heard them. We caught two that way. If I did it again, I would measure per-language quality from day one, because Hindi and Telugu never behave like English. The cost was two days of work and a cache we now have to keep warm, and I would pay that again.",
+  "before": {
+   "score": 85.4,
+   "wpm": 232.0,
+   "criteria": {
+    "coverage": 5.0,
+    "specificity": 5.0,
+    "structure": 5.0,
+    "length": 3.0,
+    "pace": 1.5
+   },
+   "audio": "audio/rushed.mp3",
+   "label": "Rushed, the same words at speed"
+  }
+ },
+ "method": "the rushed transcript re-read by Eric at 150 words per minute, transcribed again, scored with the same rubric and keywords"
+}

@@ -164,6 +164,16 @@ def build():
     measured, rushed = by_id.get("measured"), by_id.get("rushed")
     delta = round(measured["score"] - rushed["score"], 1) if measured and rushed else 0
 
+    coach = None
+    coach_path = ROOT / "docs" / "data" / "coach.json"
+    if coach_path.exists():
+        coach = json.loads(coach_path.read_text())
+
+    voices = None
+    voices_path = ROOT / "docs" / "data" / "voices.json"
+    if voices_path.exists():
+        voices = json.loads(voices_path.read_text())
+
     noise = None
     noise_path = ROOT / "docs" / "data" / "noise.json"
     if noise_path.exists():
@@ -172,6 +182,8 @@ def build():
     payload = {
         "takes": takes,
         "noise": noise,
+        "voices": voices,
+        "coach": coach,
         "question": q,
         "synthetic": synthetic,
         "generated": DATA["generated_at"],
@@ -396,10 +408,29 @@ TEMPLATE = r"""<!doctype html>
     <p class="note" id="noise-note"></p>
   </div>
 
-  <h2><span class="n">06</span>Same words, __DELTA__ points apart</h2>
+  <h2><span class="n">06</span>Does the score follow the voice?</h2>
+  <div class="panel">
+    <p class="note" style="margin-top:0">The same recording again, passed through ElevenLabs speech to
+    speech into three other voices: an American woman, a British man, an Australian man. Same words,
+    same timing, a different person. The rubric scores all four the same, because it reads the transcript
+    and the pace and never the audio itself. A screen that cannot hear your accent is the point, not a
+    side effect.</p>
+    <table>
+      <thead><tr><th>Voice</th><th>Pace</th><th>Word error against the original</th><th>Score</th>
+      <th>Hear it</th></tr></thead>
+      <tbody id="voice-table"></tbody>
+    </table>
+    <p class="note" id="voice-note"></p>
+  </div>
+
+  <h2><span class="n">07</span>Same words, __DELTA__ points apart</h2>
   <div class="pace" id="pace"></div>
 
-  <h2><span class="n">07</span>How the score is made</h2>
+  <h2><span class="n">08</span>What a fix looks like</h2>
+  <div class="pace" id="coach"></div>
+  <p class="note" id="coach-note"></p>
+
+  <h2><span class="n">09</span>How the score is made</h2>
   <div class="panel">
     <table>
       <thead><tr><th>Criterion</th><th>Weight</th><th>What it measures</th></tr></thead>
@@ -582,6 +613,46 @@ function renderNoise() {
     + worst.words + ' words returned against ' + n.reference_words + ' spoken.';
 }
 
+function renderVoices() {
+  const v = DATA.voices;
+  if (!v) return;
+  document.getElementById('voice-table').innerHTML = v.results.map(r =>
+    '<tr><td>' + esc(r.label) + '</td>'
+    + '<td class="mono">' + Math.round(r.wpm) + ' wpm</td>'
+    + '<td class="mono">' + r.wer.toFixed(1) + '%</td>'
+    + '<td class="mono">' + r.score.toFixed(1) + ' / 100</td>'
+    + '<td><audio controls preload="none" src="' + r.audio + '" style="width:200px;height:30px"></audio></td></tr>'
+  ).join('');
+  document.getElementById('voice-note').textContent =
+    'Four voices, ' + v.spread.toFixed(1) + ' points between the best and the worst score. Method: ' + v.method
+    + '. Speech to speech keeps the timing of the original, so the pace criterion cannot move here; the voice '
+    + 'changes and the score does not.';
+}
+
+function renderCoach() {
+  const c = DATA.coach && DATA.coach.result;
+  if (!c) return;
+  const card = (t, label, note) =>
+    '<div class="pacecard"><div class="top"><div class="wpm">' + Math.round(t.wpm)
+    + '<small> wpm</small></div><div class="sc">pace ' + t.criteria.pace.toFixed(1) + '/5</div></div>'
+    + '<p>' + label + '. ' + note + '</p>'
+    + '<audio controls preload="none" src="' + t.audio + '" style="width:100%;margin-top:10px;height:34px"></audio>'
+    + '<p>Score ' + t.score.toFixed(1) + '/100</p></div>';
+  document.getElementById('coach').innerHTML =
+    card({wpm: c.before.wpm, criteria: c.before.criteria, audio: c.before.audio, score: c.before.score},
+         esc(c.before.label), 'As delivered: the pace criterion fails.')
+    + card(c, 'Re-read by ' + esc(c.voice) + ' at a passing pace', 'The same words, the same rubric.');
+  document.getElementById('coach-note').textContent =
+    'The same ' + c.before.criteria ? '' : '';
+  document.getElementById('coach-note').textContent =
+    'Delivery is coachable and content is not. The rushed take gains ' + (c.score - c.before.score).toFixed(1)
+    + ' points from pace alone once it is re-read at ' + Math.round(c.wpm) + ' words per minute. The rambling '
+    + 'take is already at a passing pace and still scores 32.4, because no amount of pace fixes saying nothing. '
+    + 'Method: ' + DATA.coach.method + '.';
+}
+
+renderCoach();
+renderVoices();
 renderNoise();
 select(0);
 </script>

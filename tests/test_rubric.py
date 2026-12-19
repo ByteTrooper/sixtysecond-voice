@@ -74,7 +74,16 @@ class TestBuiltPage(unittest.TestCase):
         self.assertNotIn("XMLHttpRequest", self.page)
 
     def test_page_inlines_the_same_takes_as_the_data(self):
-        self.assertEqual(self.page.count('"id": "'), len(self.data["takes"]))
+        m = re.search(r"const DATA = (\{.*?\});\n", self.page, re.S)
+        self.assertIsNotNone(m, "the page does not inline DATA")
+        inlined = json.loads(m.group(1))
+        self.assertEqual([t["id"] for t in inlined["takes"]], [t["id"] for t in self.data["takes"]])
+        self.assertEqual([t["score"] for t in inlined["takes"]],
+                         [t["rubric"]["score_100"] for t in self.data["takes"]])
+
+    def test_every_audio_file_referenced_on_the_page_exists(self):
+        for ref in set(re.findall(r'"(audio/[^"]+\.mp3)"', self.page)):
+            self.assertTrue((ROOT / "docs" / ref).exists(), ref)
 
 
 if __name__ == "__main__":

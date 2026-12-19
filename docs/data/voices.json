@@ -1,0 +1,76 @@
+{
+ "source": "audio/measured.mp3",
+ "sts_model": "eleven_english_sts_v2",
+ "results": [
+  {
+   "id": "original",
+   "label": "The original take",
+   "voice": "Eric",
+   "audio": "audio/measured.mp3",
+   "seconds": 58.4,
+   "wpm": 150.9,
+   "score": 96.0,
+   "criteria": {
+    "coverage": 5.0,
+    "specificity": 5.0,
+    "structure": 5.0,
+    "length": 3.0,
+    "pace": 5.0
+   },
+   "wer": 0.0
+  },
+  {
+   "id": "sarah",
+   "label": "Sarah, American woman",
+   "voice": "Sarah",
+   "audio": "audio/voice-sarah.mp3",
+   "seconds": 58.5,
+   "wpm": 150.8,
+   "score": 96.0,
+   "criteria": {
+    "coverage": 5.0,
+    "specificity": 5.0,
+    "structure": 5.0,
+    "length": 3.0,
+    "pace": 5.0
+   },
+   "wer": 0.7
+  },
+  {
+   "id": "george",
+   "label": "George, British man",
+   "voice": "George",
+   "audio": "audio/voice-george.mp3",
+   "seconds": 58.5,
+   "wpm": 150.8,
+   "score": 96.0,
+   "criteria": {
+    "coverage": 5.0,
+    "specificity": 5.0,
+    "structure": 5.0,
+    "length": 3.0,
+    "pace": 5.0
+   },
+   "wer": 0.0
+  },
+  {
+   "id": "charlie",
+   "label": "Charlie, Australian man",
+   "voice": "Charlie",
+   "audio": "audio/voice-charlie.mp3",
+   "seconds": 58.5,
+   "wpm": 149.8,
+   "score": 96.0,
+   "criteria": {
+    "coverage": 5.0,
+    "specificity": 5.0,
+    "structure": 5.0,
+    "length": 3.0,
+    "pace": 5.0
+   },
+   "wer": 1.4
+  }
+ ],
+ "spread": 0.0,
+ "method": "ElevenLabs speech to speech, then Scribe, then the same rubric and the same keywords"
+}
