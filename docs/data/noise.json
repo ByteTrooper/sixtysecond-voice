@@ -1,0 +1,39 @@
+{
+ "source": "audio/measured.mp3",
+ "reference_words": 147,
+ "results": [
+  {
+   "label": "clean",
+   "snr_db": null,
+   "audio": "audio/measured.mp3",
+   "words": 147,
+   "wer": 0.0,
+   "note": "the take as generated"
+  },
+  {
+   "label": "busy cafe",
+   "snr_db": 5.0,
+   "audio": "audio/noisy-5db.mp3",
+   "words": 147,
+   "wer": 0.0,
+   "note": "pink noise mixed at 5.0 dB signal to noise"
+  },
+  {
+   "label": "loud room",
+   "snr_db": 0.0,
+   "audio": "audio/noisy-0db.mp3",
+   "words": 147,
+   "wer": 0.0,
+   "note": "pink noise mixed at 0.0 dB signal to noise"
+  },
+  {
+   "label": "worse than the speaker",
+   "snr_db": -5.0,
+   "audio": "audio/noisy--5db.mp3",
+   "words": 147,
+   "wer": 5.4,
+   "note": "pink noise mixed at -5.0 dB signal to noise"
+  }
+ ],
+ "method": "pink noise mixed with ffmpeg, SNR measured with astats, WER by edit distance against the clean Scribe transcript"
+}

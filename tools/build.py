@@ -164,8 +164,14 @@ def build():
     measured, rushed = by_id.get("measured"), by_id.get("rushed")
     delta = round(measured["score"] - rushed["score"], 1) if measured and rushed else 0
 
+    noise = None
+    noise_path = ROOT / "docs" / "data" / "noise.json"
+    if noise_path.exists():
+        noise = json.loads(noise_path.read_text())
+
     payload = {
         "takes": takes,
+        "noise": noise,
         "question": q,
         "synthetic": synthetic,
         "generated": DATA["generated_at"],
@@ -174,8 +180,16 @@ def build():
         "tts": method["tts_model"],
     }
 
+    synthetic_count = sum(1 for t in DATA["takes"] if t["kind"] == "synthetic")
+    real_count = len(DATA["takes"]) - synthetic_count
     banner = ""
-    if synthetic:
+    if real_count and synthetic_count:
+        banner = (
+            '<div class="banner info"><b>The recorded take is the candidate\'s own audio.</b> The other takes '
+            'are ElevenLabs voices reading a fixed script, labelled synthetic voice, kept so the pace '
+            'comparison still has two ends.</div>'
+        )
+    elif synthetic:
         banner = (
             '<div class="banner"><b>Placeholder takes, real pipeline.</b> No candidate recording exists yet, '
             'so the three takes below are ElevenLabs voices reading fixed scripts, and each card says so. '
@@ -232,13 +246,15 @@ TEMPLATE = r"""<!doctype html>
   .banner { margin-top:18px; border:1px solid #4a3a12; background:#1d1708; color:#e3c37a;
             border-radius:10px; padding:13px 15px; font-size:13.5px; }
   .banner b { color:#f0d79a; }
+  .banner.info { border-color:#1f3a5c; background:#0d1a26; color:#a9c7e4; }
+  .banner.info b { color:#cfe3f7; }
   .panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px; }
   .qpanel { margin-top:12px; }
   .qtext { font-size:19px; line-height:1.4; letter-spacing:-.01em; }
   .qmeta { margin-top:10px; font:11px/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; }
   .kw { display:inline-block; border:1px solid var(--line); border-radius:5px; padding:2px 6px;
         margin-right:5px; color:#9aa7b6; }
-  .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
   .tab { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:13px 14px;
          text-align:left; color:inherit; font:inherit; cursor:pointer; }
   .tab[aria-pressed="true"] { border-color:#3d4a5a; background:var(--panel-2); }
@@ -359,10 +375,23 @@ TEMPLATE = r"""<!doctype html>
   <h2><span class="n">04</span>What the recording measured</h2>
   <div class="grid3" id="delivery"></div>
 
-  <h2><span class="n">05</span>Same words, __DELTA__ points apart</h2>
+  <h2><span class="n">05</span>Does it survive a phone in a room?</h2>
+  <div class="panel">
+    <p class="note" style="margin-top:0">The measured take again, with pink noise mixed in at measured
+    signal-to-noise ratios, transcribed from scratch and scored word by word against the clean transcript.
+    A phone memo in a quiet room lands near the clean row; a shared office lands near the busy cafe row.</p>
+    <table>
+      <thead><tr><th>Condition</th><th>Signal to noise</th><th>Words returned</th><th>Word error rate</th>
+      <th>Hear it</th></tr></thead>
+      <tbody id="noise-table"></tbody>
+    </table>
+    <p class="note" id="noise-note"></p>
+  </div>
+
+  <h2><span class="n">06</span>Same words, __DELTA__ points apart</h2>
   <div class="pace" id="pace"></div>
 
-  <h2><span class="n">06</span>How the score is made</h2>
+  <h2><span class="n">07</span>How the score is made</h2>
   <div class="panel">
     <table>
       <thead><tr><th>Criterion</th><th>Weight</th><th>What it measures</th></tr></thead>
@@ -528,6 +557,24 @@ player.addEventListener('timeupdate', () => {
   }
 });
 
+function renderNoise() {
+  const n = DATA.noise;
+  if (!n) return;
+  document.getElementById('noise-table').innerHTML = n.results.map(r =>
+    '<tr><td>' + esc(r.label) + '</td>'
+    + '<td class="mono">' + (r.snr_db === null ? 'no noise added' : r.snr_db.toFixed(1) + ' dB') + '</td>'
+    + '<td class="mono">' + r.words + ' of ' + n.reference_words + '</td>'
+    + '<td class="mono">' + r.wer.toFixed(1) + '%</td>'
+    + '<td><audio controls preload="none" src="' + r.audio + '" style="width:200px;height:30px"></audio></td></tr>'
+  ).join('');
+  const worst = n.results[n.results.length - 1];
+  document.getElementById('noise-note').textContent =
+    'Method: ' + n.method + '. The last row is noise louder than the speaker, and it is where the transcript '
+    + 'starts to be wrong rather than short: ' + worst.wer.toFixed(1) + ' per cent of words come back wrong, '
+    + worst.words + ' words returned against ' + n.reference_words + ' spoken.';
+}
+
+renderNoise();
 select(0);
 </script>
 </body>
