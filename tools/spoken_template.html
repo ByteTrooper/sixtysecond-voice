@@ -71,7 +71,7 @@
     <div class="stat"><b>__POSTINGS__</b> real postings</div>
     <div class="stat"><b>__LANGS__</b> languages</div>
     <div class="stat"><b>__CLIPS__</b> clips, all committed</div>
-    <div class="stat"><b>__PASSED__</b> of __CLIPS__ verified by transcribing them back</div>
+    <div class="stat"><b>__PASSED__</b> of __CLIPS__ hold up on a repeated transcript check</div>
     <div class="stat"><b>0</b> API calls at page load</div>
   </div>
 
@@ -83,9 +83,12 @@
     <p class="note" style="margin-top:0">The summaries are written from each posting's own fields and its
     own job-description lines, pulled from the hirist MCP on __PULLED__. The translation is machine
     translation at build time, the voice is ElevenLabs (__VOICE__, __MODEL__), and every clip is then
-    transcribed back with Scribe: if it does not come back as speech in the right language at a plausible
-    speaking rate, it is generated again, and a clip that never passes is left off the page rather than
-    shipped broken. __PASSED__ clips are on the page and every one of them passes.__DROPPED_NOTE__</p>
+    transcribed back with Scribe. That check is weaker than it sounds, and the page says so rather than
+    overselling it: on the same file, Scribe returns Kannada on one run and romanised Kannada tagged
+    English on the next, so a single pass proves the clip is speech in that language, not that the speech
+    is good. __PASSED__ of __CLIPS__ clips hold up when the check is repeated: English, Hindi and Tamil.
+    The Telugu and Kannada clips are on the page, marked not verified, because their figures did not
+    survive transcription: the pay band came back as the wrong numbers in both.__DROPPED_NOTE__</p>
     <table>
       <thead><tr><th>Language</th><th>Clips</th><th>Detected by Scribe as</th><th>Words in the right script</th></tr></thead>
       <tbody id="verify"></tbody>
@@ -136,17 +139,19 @@ DATA.postings.forEach((p, pi) => {
     const b = document.createElement('button');
     b.className = 'lang';
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = esc(c.label) + '<span class="t">' + esc(c.name) + ' &middot; ' + c.seconds.toFixed(0) + 's</span>';
+    b.innerHTML = esc(c.label) + '<span class="t">' + esc(c.name) + ' &middot; ' + c.seconds.toFixed(0) + 's'
+      + (c.verified ? '' : ' &middot; unverified') + '</span>';
     b.onclick = () => {
       [...langs.children].forEach((x, xi) => x.setAttribute('aria-pressed', xi === ci ? 'true' : 'false'));
       player.src = c.audio;
       player.play().catch(() => {});
       document.getElementById('said-' + pi).innerHTML =
         esc(c.text) + (c.lang === 'en' ? '' : '<span class="en">English: ' + esc(p.summary_en) + '</span>');
-      document.getElementById('check-' + pi).innerHTML =
-        'Scribe heard this back as <b>' + esc(c.detected || 'unknown') + '</b>, ' + c.words
-        + ' words in ' + c.seconds.toFixed(1) + ' seconds'
-        + (c.lang === 'en' ? '' : ', ' + Math.round(c.script_share * 100) + ' per cent of them in ' + esc(c.name) + ' script');
+      document.getElementById('check-' + pi).innerHTML = c.verified
+        ? ('Scribe heard this back as <b>' + esc(c.detected || 'unknown') + '</b>, ' + c.words
+           + ' words in ' + c.seconds.toFixed(1) + ' seconds'
+           + (c.lang === 'en' ? '' : ', ' + Math.round(c.script_share * 100) + ' per cent of them in ' + esc(c.name) + ' script'))
+        : ('<b>Not verified.</b> Repeated transcription of this clip does not agree with itself, and the pay figures did not survive it. Listen before you trust it.');
     };
     langs.appendChild(b);
   });
@@ -161,7 +166,7 @@ document.getElementById('verify').innerHTML = Object.entries(byLang).map(([code,
   '<tr><td>' + esc(v.label) + ' <span class="muted">' + esc(v.name) + '</span></td>'
   + '<td class="mono">' + v.clips.length + '</td>'
   + '<td class="mono">' + [...new Set(v.clips.map(c => c.detected))].join(', ') + '</td>'
-  + '<td class="mono">' + v.clips.map(c => Math.round(c.script_share * 100) + '%').join(', ') + '</td></tr>'
+  + '<td class="mono">' + v.clips.map(c => c.verified ? Math.round(c.script_share * 100) + '%' : 'unverified').join(', ') + '</td></tr>'
 ).join('');
 </script>
 </body>

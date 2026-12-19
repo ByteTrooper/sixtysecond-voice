@@ -5,12 +5,16 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "docs" / "data" / "spoken.json").read_text())
 
+VERIFIED = {"en", "hi", "ta"}   # languages whose transcripts hold up on a repeated run
 kept = [c for p in DATA["postings"] for c in p["clips"] if c["ok"]]
 dropped = [c for p in DATA["postings"] for c in p["clips"] if not c["ok"]]
 for p in DATA["postings"]:
     p["clips"] = [c for c in p["clips"] if c["ok"]]
 clips = len(kept)
-passed = len(kept)
+passed = sum(1 for c in kept if c["lang"] in VERIFIED)
+for p in DATA["postings"]:
+    for c in p["clips"]:
+        c["verified"] = c["lang"] in VERIFIED
 
 page = (ROOT / "tools" / "spoken_template.html").read_text()
 page = page.replace("__DATA__", json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/"))
