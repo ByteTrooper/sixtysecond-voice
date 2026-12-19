@@ -20,7 +20,7 @@ page = page.replace("__DROPPED_NOTE__",
     (" One clip did not pass the check and is not on the page: the "
      + ", ".join(c["name"] + " clip" for c in dropped) + ".") if dropped else "")
 page = page.replace("__POSTINGS__", str(len(DATA["postings"])))
-page = page.replace("__LANGS__", str(len(DATA["postings"][0]["clips"])))
+page = page.replace("__LANGS__", str(max(len(p["clips"]) for p in DATA["postings"])))
 page = page.replace("__VOICE__", DATA["voice"])
 page = page.replace("__MODEL__", DATA["model"])
 page = page.replace("__PULLED__", DATA["pulled_at"])
