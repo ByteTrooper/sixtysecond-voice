@@ -88,7 +88,10 @@
     English on the next, so a single pass proves the clip is speech in that language, not that the speech
     is good. __PASSED__ of __CLIPS__ clips hold up when the check is repeated: English, Hindi and Tamil.
     The Telugu and Kannada clips are on the page, marked not verified, because their figures did not
-    survive transcription: the pay band came back as the wrong numbers in both.__DROPPED_NOTE__</p>
+    survive transcription: the pay band came back as the wrong numbers in both. The pattern is length,
+    not language: a single short Kannada line reads correctly, a sixty-word summary does not, and the
+    model mangles the verbs at that length. All three Kannada summaries were regenerated with every
+    number spoken as a word, and only one of them held up on a repeated check.__DROPPED_NOTE__</p>
     <table>
       <thead><tr><th>Language</th><th>Clips</th><th>Detected by Scribe as</th><th>Words in the right script</th></tr></thead>
       <tbody id="verify"></tbody>
