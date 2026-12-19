@@ -28,6 +28,25 @@ rendered from that JSON.
 The first two are the same script at two stated speeds, so the only thing that changes between them is
 pace. That is the argument the page makes: delivery is not a style preference, it is a score.
 
+## The second page: postings you can hear
+
+`docs/spoken.html` takes three real hirist postings and reads each one out in English, Hindi, Tamil,
+Telugu and Kannada. Every clip is transcribed back with Scribe and checked for the right language and a
+plausible speaking rate; a clip that never passes is left off the page rather than shipped broken. The
+translation is machine translation at build time and the page says so.
+
+```
+python3 tools/spoken.py        # summaries -> translation -> TTS -> Scribe check -> docs/data/spoken.json
+python3 tools/build_spoken.py  # -> docs/spoken.html
+```
+
+## The checks on the first page
+
+- `tools/noise_test.py`: pink noise at measured signal-to-noise ratios, re-transcribed, word error rate.
+- `tools/accent_test.py`: speech to speech into three other voices, re-transcribed, re-scored. Four
+  voices, one score.
+- `tools/coach_test.py`: the rushed take re-read at a passing pace, to separate delivery from content.
+
 ## How it is built
 
 ```
