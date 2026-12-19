@@ -249,6 +249,9 @@ TEMPLATE = r"""<!doctype html>
   .banner.info { border-color:#1f3a5c; background:#0d1a26; color:#a9c7e4; }
   .banner.info b { color:#cfe3f7; }
   .panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px; }
+  .try { margin-top:12px; border:1px solid var(--line); border-radius:10px; padding:12px 15px;
+         background:var(--panel); font-size:13.5px; color:#b9c4d1; }
+  .try b { color:var(--accent); }
   .qpanel { margin-top:12px; }
   .qtext { font-size:19px; line-height:1.4; letter-spacing:-.01em; }
   .qmeta { margin-top:10px; font:11px/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; }
@@ -339,6 +342,10 @@ TEMPLATE = r"""<!doctype html>
   </div>
 
   __BANNER__
+
+  <div class="try"><b>Try this in thirty seconds.</b> Play the rushed take, then the measured one: same
+  147 words, 10.6 points apart, and the only difference is how fast they were said. Then press any
+  timestamp chip under the criteria: the audio jumps to the word that caused that score.</div>
 
   <h2><span class="n">01</span>The question</h2>
   <div class="panel qpanel">
