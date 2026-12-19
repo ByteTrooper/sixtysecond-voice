@@ -206,6 +206,7 @@ def build():
     page = page.replace("__TIER__", str(credits.get("tier", "")))
     page = page.replace("__GENERATED__", DATA["generated_at"])
     page = page.replace("__DELTA__", f"{delta:.1f}")
+    page = page.replace("__PAIR_WORDS__", str(measured["delivery"]["words"] if measured else 0))
     page = page.replace("__STT__", method["stt"])
     page = page.replace("__TTS__", method["tts_model"])
     (ROOT / "docs" / "index.html").write_text(page)
@@ -343,9 +344,9 @@ TEMPLATE = r"""<!doctype html>
 
   __BANNER__
 
-  <div class="try"><b>Try this in thirty seconds.</b> Play the rushed take, then the measured one: same
-  147 words, 10.6 points apart, and the only difference is how fast they were said. Then press any
-  timestamp chip under the criteria: the audio jumps to the word that caused that score.</div>
+  <div class="try"><b>Try this in thirty seconds.</b> Play the rushed take, then the measured one: the same
+  __PAIR_WORDS__ words, __DELTA__ points apart, and the only difference is how fast they were said. Then
+  press any timestamp chip under the criteria: the audio jumps to the word that caused that score.</div>
 
   <h2><span class="n">01</span>The question</h2>
   <div class="panel qpanel">
