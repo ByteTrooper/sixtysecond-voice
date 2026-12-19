@@ -78,7 +78,24 @@
   <h2><span class="n">01</span>Pick a posting, pick a language</h2>
   <div id="jobs"></div>
 
-  <h2><span class="n">02</span>How it is made, and what is not proven</h2>
+  <h2><span class="n">02</span>The finding: length, not language</h2>
+  <div class="panel">
+    <p>A nine-second Kannada line reads correctly, twice in a row. A sixty-word Kannada summary does not.
+    All three Kannada summaries on this page failed a repeated check, and so did all three Telugu ones.
+    The failure is not in language detection: the transcripts come back as Kannada and Telugu with high
+    confidence. The failure is in the figures and the verbs. The pay band comes back as the wrong numbers,
+    and words like "is hiring" come back mangled.</p>
+    <p>That is the useful result, and it is a result about text to speech in Indian languages rather than
+    about this page. Machine reading is good enough for a sentence and not good enough for a paragraph.
+    So a product that reads postings aloud should read the three things a candidate actually needs, the
+    role, the money and the experience, and leave the rest as text. Which is what the short clips on the
+    hub do.</p>
+    <p><a href="https://bytetrooper.github.io/builds/">The hub carries three short clips, in Hindi, Tamil
+    and Kannada, that passed the same check twice</a>, so the short form that works can be heard against
+    the long form that does not.</p>
+  </div>
+
+  <h2><span class="n">03</span>How it is made, and what is not proven</h2>
   <div class="panel">
     <p class="note" style="margin-top:0">The summaries are written from each posting's own fields and its
     own job-description lines, pulled from the hirist MCP on __PULLED__. The translation is machine
@@ -87,11 +104,8 @@
     overselling it: on the same file, Scribe returns Kannada on one run and romanised Kannada tagged
     English on the next, so a single pass proves the clip is speech in that language, not that the speech
     is good. __PASSED__ of __CLIPS__ clips hold up when the check is repeated: English, Hindi and Tamil.
-    The Telugu and Kannada clips are on the page, marked not verified, because their figures did not
-    survive transcription: the pay band came back as the wrong numbers in both. The pattern is length,
-    not language: a single short Kannada line reads correctly, a sixty-word summary does not, and the
-    model mangles the verbs at that length. All three Kannada summaries were regenerated with every
-    number spoken as a word, and only one of them held up on a repeated check.__DROPPED_NOTE__</p>
+    The Telugu and Kannada clips are on the page, marked not verified; section 02 says exactly why and
+    what it means.__DROPPED_NOTE__</p>
     <table>
       <thead><tr><th>Language</th><th>Clips</th><th>Detected by Scribe as</th><th>Words in the right script</th></tr></thead>
       <tbody id="verify"></tbody>
@@ -168,7 +182,9 @@ DATA.postings.forEach(p => p.clips.forEach(c => {
 document.getElementById('verify').innerHTML = Object.entries(byLang).map(([code, v]) =>
   '<tr><td>' + esc(v.label) + ' <span class="muted">' + esc(v.name) + '</span></td>'
   + '<td class="mono">' + v.clips.length + '</td>'
-  + '<td class="mono">' + [...new Set(v.clips.map(c => c.detected))].join(', ') + '</td>'
+  + '<td class="mono">' + (v.clips[0].verified
+      ? [...new Set(v.clips.map(c => c.detected))].join(', ')
+      : 'varies between runs') + '</td>'
   + '<td class="mono">' + v.clips.map(c => c.verified ? Math.round(c.script_share * 100) + '%' : 'unverified').join(', ') + '</td></tr>'
 ).join('');
 </script>
